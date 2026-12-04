@@ -4,16 +4,15 @@ public:
         if(n == 0) return 0;
         if(n <= 2) return 1;
         
-        vector<long long> tribo(38, 0);
-
-        
-        tribo[0] = 0;
-        tribo[1] = 1;
-        tribo[2] = 1;
+        int prev3 = 0, prev2 = 1, prev1 = 1;
 
         for(int i = 3; i < 38; i++) {
-            tribo[i] = tribo[i-1] + tribo[i-2] + tribo[i-3];
-            if(n == i) return tribo[i];
+            int curr = prev1 + prev2 + prev3;
+            if(n == i) return curr;
+
+            prev3 = prev2;
+            prev2 = prev1;
+            prev1 = curr;
         }
         return -1;
     }
